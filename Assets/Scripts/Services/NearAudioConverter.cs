@@ -22,7 +22,7 @@ public class NearAudioConverter
                 continue;
             }
 
-            // 1. Stereo -> mono.
+            // Stereo -> mono.
             float mono = (leftSample + samples[i]) / 2f; // Media di L_i e R_i
             hasLeftSample = false;
             byte[] sampleBytes = BitConverter.GetBytes(mono);
