@@ -7,7 +7,7 @@ using UnityEngine.UI;
 using TMPro;
 
 
-public class EcoEyeWebSocketClient : MonoBehaviour
+public class WebSocketClient : MonoBehaviour
 {
     [SerializeField, Tooltip("Con l'Hotspot personale attivo l'iPhone ha sempre 172.20.10.1")]
     private string serverIpAddress = "172.20.10.1";
@@ -24,12 +24,12 @@ public class EcoEyeWebSocketClient : MonoBehaviour
     [SerializeField, Min(1), Tooltip("Numero massimo di tentativi prima di arrendersi")]
     private int maxConnectAttempts = 10;
 
-    private EcoEyeViewModel viewModel;
+    private NearViewModel viewModel;
 
-    private EcoEyeWebSocketService service;
+    private WebSocketService service;
 
     [SerializeField]
-    private EcoEyeRecordController recordController;
+    private RecordController recordController;
 
     [SerializeField]
     private Button startAcquisitionButton;
@@ -102,9 +102,9 @@ public class EcoEyeWebSocketClient : MonoBehaviour
             return;
         }
 
-        service = new EcoEyeWebSocketService();
+        service = new WebSocketService();
 
-        viewModel = new EcoEyeViewModel(service);
+        viewModel = new NearViewModel(service);
 
         service.MessageReceived += onSessionMessageReceived;
 
@@ -192,10 +192,12 @@ public class EcoEyeWebSocketClient : MonoBehaviour
 
     public async Task StartStreaming()
     {
+        subtitlesDisplay.ClearSubtitle();
+        
         lastAudioSend = Task.CompletedTask; // otteniamo l'ultima attività completata correttamente prima dell'avvio della trasmissione
 
-        EcoEyeMessage audio_start = new EcoEyeMessage(
-            type: EcoEyeMessageType.AudioStart,
+        NearMessage audio_start = new NearMessage(
+            type: NearMessageType.AudioStart,
             content: "pcm_f32le;sample_rate=48000;channels=1"
            );
 
@@ -206,7 +208,7 @@ public class EcoEyeWebSocketClient : MonoBehaviour
 
     }
 
-    private void onSessionMessageReceived(EcoEyeMessage messaggio)
+    private void onSessionMessageReceived(NearMessage messaggio)
     {
         if(messaggio == null)
         {
@@ -214,13 +216,13 @@ public class EcoEyeWebSocketClient : MonoBehaviour
         }
 
         if (
-            messaggio.type == EcoEyeMessageType.Ack &&
+            messaggio.type == NearMessageType.Ack &&
             messaggio.content == "audio_start" &&
             buttonState == AcquisitionButtonState.Starting
         )
         {
             recordController.StartAcquisition();
-        }else if(messaggio.type == EcoEyeMessageType.TranscriptionFinal && buttonState == AcquisitionButtonState.Stopping)
+        }else if(messaggio.type == NearMessageType.TranscriptionFinal && buttonState == AcquisitionButtonState.Stopping)
         {
             SetButtonBehaviour(AcquisitionButtonState.Idle);
         }
@@ -233,8 +235,8 @@ public class EcoEyeWebSocketClient : MonoBehaviour
 
         await lastAudioSend;
 
-        EcoEyeMessage audio_end =  new EcoEyeMessage(
-            EcoEyeMessageType.AudioEnd,
+        NearMessage audio_end =  new NearMessage(
+            NearMessageType.AudioEnd,
             ""
         );
 

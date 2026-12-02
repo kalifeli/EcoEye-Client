@@ -1,14 +1,14 @@
 using System;
 
 [Serializable]
-public class EcoEyeMessage
+public class NearMessage
 {
     public string type;
     public string content;
 
-    public EcoEyeMessage() {}
+    public NearMessage() {}
 
-    public EcoEyeMessage(string type, string content)
+    public NearMessage(string type, string content)
     {
         this.type = type;
         this.content = content ?? "";

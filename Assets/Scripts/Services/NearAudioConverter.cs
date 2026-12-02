@@ -1,6 +1,6 @@
 using System;
 
-public class EcoEyeAudioConverter
+public class NearAudioConverter
 {
     private bool hasLeftSample = false; // indica se è stato ricevuto il primo valore di una coppia stereo
     private float leftSample = 0f; // conserva il primo campione di una coppia stereo

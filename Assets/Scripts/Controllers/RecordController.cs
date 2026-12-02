@@ -2,12 +2,12 @@ using System;
 using UnityEngine;
 using UnityEngine.Android;
 
-public class EcoEyeRecordController : MonoBehaviour
+public class RecordController : MonoBehaviour
 {
 
-    private EcoEyeRecordService recordService;
+    private RecordService recordService;
 
-    private EcoEyeAudioConverter pcmConverter;
+    private NearAudioConverter pcmConverter;
 
     private PermissionCallbacks permissionCallbacks;
 
@@ -19,8 +19,8 @@ public class EcoEyeRecordController : MonoBehaviour
 
     void Awake()
     {
-        recordService = new EcoEyeRecordService();
-        pcmConverter = new EcoEyeAudioConverter();
+        recordService = new RecordService();
+        pcmConverter = new NearAudioConverter();
         permissionCallbacks = new PermissionCallbacks(); // oggetto che contiene degli eventi
 
         recordService.SamplesAvailable += OnSamplesAvailable;

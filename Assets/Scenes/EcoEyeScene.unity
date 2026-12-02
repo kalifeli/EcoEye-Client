@@ -409,7 +409,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 900, y: 180}
+  m_SizeDelta: {x: 900, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &403641743
 MonoBehaviour:
@@ -458,14 +458,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 52
-  m_fontSizeBase: 52
+  m_fontSize: 48
+  m_fontSizeBase: 48
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -1041,7 +1041,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   subtitleText: {fileID: 403641743}
-  waitingMessage: In attesa di una connversazione...
+  minimumReadingSeconds: 6
+  secondsPerWord: 0.55
 --- !u!4 &1336501106
 Transform:
   m_ObjectHideFlags: 0
@@ -1634,7 +1635,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28389743825a84a9d98b2f785dc437bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  serverIpAddress: 172.20.10.1
+  serverIpAddress: 192.168.1.44
   port: 8080
   subtitlesDisplay: {fileID: 1336501105}
   connectTimeoutSeconds: 5

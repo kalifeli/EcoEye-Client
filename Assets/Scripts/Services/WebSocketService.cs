@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using System.Text;
 using System.IO;
 
-public class EcoEyeWebSocketService : IDisposable
+public class WebSocketService : IDisposable
 {
     
     private ClientWebSocket socket;
@@ -15,7 +15,7 @@ public class EcoEyeWebSocketService : IDisposable
 
     private readonly SemaphoreSlim semaphore = new SemaphoreSlim(1,1);
 
-    public event Action<EcoEyeMessage> MessageReceived;
+    public event Action<NearMessage> MessageReceived;
 
     public bool isConnected
     {
@@ -64,7 +64,7 @@ public class EcoEyeWebSocketService : IDisposable
     }
 
     public async Task SendMessageAsync(
-        EcoEyeMessage messaggio,
+        NearMessage messaggio,
         CancellationToken cancellationToken
     )
     {
@@ -181,7 +181,7 @@ public class EcoEyeWebSocketService : IDisposable
 
                 string json_message = Encoding.UTF8.GetString(messageBytes.ToArray());
 
-                EcoEyeMessage messaggio = JsonUtility.FromJson<EcoEyeMessage>(json_message);
+                NearMessage messaggio = JsonUtility.FromJson<NearMessage>(json_message);
                 
                 MessageReceived?.Invoke(messaggio);
                 

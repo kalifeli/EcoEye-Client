@@ -2,7 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using UnityEngine.XR.MagicLeap;
 
-public sealed class EcoEyeRecordService : IDisposable
+public sealed class RecordService : IDisposable
 {
     private const int BufferLenghtSeconds = 10;
 

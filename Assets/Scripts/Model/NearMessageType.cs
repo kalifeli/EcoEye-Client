@@ -1,4 +1,4 @@
-public static class EcoEyeMessageType
+public static class NearMessageType
 {
     public const string Ping = "ping";
     public const string Pong = "pong";

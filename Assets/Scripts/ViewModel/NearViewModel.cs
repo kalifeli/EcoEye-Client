@@ -3,15 +3,15 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
-public class EcoEyeViewModel: IDisposable
+public class NearViewModel: IDisposable
 {
-    private readonly EcoEyeWebSocketService service;
+    private readonly WebSocketService service;
     private CancellationTokenSource cancellation;
     private Task ricezione;
     public string CurrentSubtitle { get; private set; } = "In attesa di una conversazione ...";
     public event Action<string> SubtitleChanged;
 
-    public EcoEyeViewModel(EcoEyeWebSocketService service)
+    public NearViewModel(WebSocketService service)
     {
         this.service = service;
         this.service.MessageReceived += OnMessageReceived;
@@ -58,8 +58,8 @@ public class EcoEyeViewModel: IDisposable
         try
         {
             await service.SendMessageAsync(
-            new EcoEyeMessage(
-                EcoEyeMessageType.Ping,
+            new NearMessage(
+                NearMessageType.Ping,
                 "ciao"
             ),
             cancellation.Token
@@ -87,34 +87,36 @@ public class EcoEyeViewModel: IDisposable
         }
     }
 
-    private async void OnMessageReceived(EcoEyeMessage messaggio)
+    private async void OnMessageReceived(NearMessage messaggio)
     {
         if(messaggio == null)
         {
             Debug.LogWarning("[ViewModel] Rx: messaggio non valido");
             return;
         }else if(
-            messaggio.type == EcoEyeMessageType.Transcription ||
-            messaggio.type == EcoEyeMessageType.TranscriptionFinal
+            messaggio.type == NearMessageType.Transcription ||
+            messaggio.type == NearMessageType.TranscriptionFinal
         )
         {
+            Debug.Log($"[Trascrizione ricevuta] {messaggio.type}: {messaggio.content}"
+);
             SetSubtitle(messaggio.content);
             
-        }else if(messaggio.type == EcoEyeMessageType.Ping)
+        }else if(messaggio.type == NearMessageType.Ping)
         {
             Debug.Log("[ViewModel] Pong ricevuto: il server risponde");
 
             // Prepariamo un messaggio PONG
-            EcoEyeMessage pong = new EcoEyeMessage(EcoEyeMessageType.Pong, messaggio.content);
+            NearMessage pong = new NearMessage(NearMessageType.Pong, messaggio.content);
 
             // Inviamo il messaggio
             await service.SendMessageAsync(pong, cancellation.Token);
 
-        }else if(messaggio.type == EcoEyeMessageType.Pong){
+        }else if(messaggio.type == NearMessageType.Pong){
             SetSubtitle(messaggio.content);
             Debug.Log("[WebSocket] Rx: Messaggio di PONG arrivato correttamente");
         }
-        else if(messaggio.type == EcoEyeMessageType.Error)
+        else if(messaggio.type == NearMessageType.Error)
         {
             Debug.LogWarning("[ViewModel] Errore dal server");
         }
